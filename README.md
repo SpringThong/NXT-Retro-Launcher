@@ -1,8 +1,15 @@
-# NXT Retro Launcher 1.3
+# NXT Retro Launcher · Smart Pro S 1.3.1 và Brick Pro 1.3
 
 Dành cho **TrimUI Smart Pro S** và **TrimUI Brick Pro** chạy ROM stock. Mỗi dòng máy có bộ cài riêng. Không dùng hai gói này cho NX-Redux, Brick thường hoặc Smart Pro thường.
 
-## Cập nhật từ 1.1 hoặc 1.2.x
+## Cập nhật qua Wi-Fi
+
+**Smart Pro S chạy 1.1, 1.2.x hoặc 1.3.0** cần vá trình cập nhật cũ một lần. Nếu thấy “Không giải nén được gói đã ký”, việc tải lại cùng gói sẽ vẫn gặp lỗi.
+
+1. Sao lưu thẻ, tắt máy và giải nén [ZIP OTA-Fix TG5050 (2,3 KB)](https://github.com/SpringThong/NXT-Retro-Launcher/releases/download/v1.3.1/NXT-Retro-Launcher-TG5050-OTA-Fix-v1.3.1.zip) vào gốc thẻ, cho phép ghi đè `Apps/LauncherStudio/ota.sh`.
+2. Bật máy và cập nhật qua Wi-Fi. Nếu đã cài ZIP đầy đủ 1.3.1 thì máy đã có bản vá.
+
+**Brick Pro stock** tiếp tục dùng 1.3.0, có thể cập nhật từ 1.1 qua Wi-Fi như trước. ZIP OTA-Fix chỉ dành cho Smart Pro S.
 
 Sao lưu thẻ, lưu game và cắm sạc. Kết nối Wi-Fi, mở **Cài đặt → Cập nhật qua Wi-Fi → Kiểm tra và cài bản mới**. Nên để trống ít nhất 600 MB trên thẻ. Nếu từng đổi kho cập nhật, chuyển tệp `LauncherStudio-data/update-repository.txt` ra PC để trở về kho mặc định.
 
@@ -12,15 +19,15 @@ Sao lưu thẻ, lưu game và cắm sạc. Kết nối Wi-Fi, mở **Cài đặt
 
 | Máy | Tải ZIP | Mặc định khi cài sạch |
 |---|---|---|
-| Smart Pro S · TG5050 | [Tải bản 1280 × 720](https://github.com/SpringThong/NXT-Retro-Launcher/releases/download/v1.3.0/NXT-Retro-Launcher-TG5050-v1.3.0.zip) | Ô vừa, chữ vừa, icon 140%, hiệu ứng 60 fps |
-| Brick Pro · TG4040 | [Tải bản 1024 × 768](https://github.com/SpringThong/NXT-Retro-Launcher/releases/download/v1.3.0/NXT-Retro-Launcher-TG4040-v1.3.0.zip) | Ô lớn, chữ rất lớn, icon 140%, hiệu ứng 60 fps |
+| Smart Pro S · TG5050 | [1.3.1 · 1280 × 720](https://github.com/SpringThong/NXT-Retro-Launcher/releases/download/v1.3.1/NXT-Retro-Launcher-TG5050-v1.3.1.zip) | Ô vừa, chữ vừa, icon 140%, hiệu ứng 60 fps |
+| Brick Pro · TG4040 | [1.3.0 · 1024 × 768](https://github.com/SpringThong/NXT-Retro-Launcher/releases/download/v1.3.0/NXT-Retro-Launcher-TG4040-v1.3.0.zip) | Ô lớn, chữ rất lớn, icon 140%, hiệu ứng 60 fps |
 
 1. Tắt máy, sao lưu thẻ stock đang dùng. Chọn đúng một ZIP theo model.
 2. Để giữ cài đặt khi nâng cấp, giữ lại `LauncherStudio-data`. Để cài sạch, chuyển cả `Apps/LauncherStudio` và `LauncherStudio-data` cũ ra PC trước khi giải nén.
 3. Giải nén vào gốc thẻ để có `Apps/LauncherStudio` và `System/starts/92-launcher-studio.sh`. Mở NXT Retro Launcher từ Apps nếu máy đang ưu tiên giao diện gốc.
 4. Muốn về stock, chọn **Về giao diện gốc** hoặc tạo `LAUNCHER-STOCK.txt` ở gốc thẻ khi máy đã tắt.
 
-## Điểm mới
+## Điểm mới của dòng 1.3
 
 - 24 chủ đề, mỗi chủ đề có hai kiểu Hiện đại và Pocket Arcade. Thêm Liên Minh Huyền Thoại và Marvel, làm mới Pokémon và Cosmic Pop.
 - Studio dùng chung tùy chỉnh giữa 48 giao diện. Khi nâng cấp, NXT lấy thiết lập của giao diện đã lưu gần nhất. Tab Cài đặt luôn hiện.
