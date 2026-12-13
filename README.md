@@ -1,26 +1,39 @@
-# NXT Retro Launcher 1.1
+# NXT Retro Launcher 1.3
 
-Giao diện cho TrimUI **Smart Pro S** và **Brick Pro** chạy ROM stock. Chọn trong 44 giao diện, sắp xếp tab, chỉnh biểu tượng và đổi hiệu ứng LED trong Task Manager của NXT.
+Dành cho **TrimUI Smart Pro S** và **TrimUI Brick Pro** chạy ROM stock. Mỗi dòng máy có bộ cài riêng. Không dùng hai gói này cho NX-Redux, Brick thường hoặc Smart Pro thường.
 
-| Máy | Bộ cài 1.1 |
-|---|---|
-| Smart Pro S · TG5050 | [Tải ZIP cho Smart Pro S](https://github.com/SpringThong/NXT-Retro-Launcher/releases/download/v1.1.0/NXT-Retro-Launcher-TG5050-v1.1.0.zip) |
-| Brick Pro · TG4040 | [Tải ZIP cho Brick Pro](https://github.com/SpringThong/NXT-Retro-Launcher/releases/download/v1.1.0/NXT-Retro-Launcher-TG4040-v1.1.0.zip) |
+## Cập nhật từ 1.1 hoặc 1.2.x
 
-[Video giới thiệu](https://github.com/SpringThong/NXT-Retro-Launcher/releases/download/v1.1.0/NXT-Retro-Launcher-1.1.mp4) · [Trang NXT Retro](https://nxt-retro-website.vercel.app/#app/launcher)
+Sao lưu thẻ, lưu game và cắm sạc. Kết nối Wi-Fi, mở **Cài đặt → Cập nhật qua Wi-Fi → Kiểm tra và cài bản mới**. Nên để trống ít nhất 600 MB trên thẻ. Nếu từng đổi kho cập nhật, chuyển tệp `LauncherStudio-data/update-repository.txt` ra PC để trở về kho mặc định.
 
-## Cài đặt trên thẻ stock
-1. Tắt máy. Sao lưu thẻ, chọn đúng **một** ZIP. Không dùng cho Brick thường, Smart Pro thường hoặc NX-Redux.
-2. Để cài sạch từ bản cũ, chuyển Apps/LauncherStudio và LauncherStudio-data ra PC. Nếu muốn giữ tùy chỉnh, giữ lại LauncherStudio-data.
-3. Giải nén vào gốc thẻ để có Apps/LauncherStudio và System/starts/92-launcher-studio.sh. Có thể mở NXT Retro Launcher từ Apps và bật tự khởi động trong Cài đặt launcher.
-4. Muốn về giao diện stock, chọn Về giao diện gốc hoặc tạo LAUNCHER-STOCK.txt ở gốc thẻ.
+**Máy sẽ tự khởi động lại một lần** sau khi xác minh chữ ký, kiểm tra SHA-256 và mở thành công bản mới. Giữ nguyên thẻ và nguồn điện cho tới khi máy khởi động xong. Nếu ROM từ chối lệnh, hãy khởi động lại thủ công sau khi NXT mở. Các tệp `nxt-tg…` chỉ dùng cho OTA.
 
-## Cập nhật qua Wi-Fi
-Bản cũ cần cài ZIP 1.1 một lần để đổi địa chỉ cập nhật. Từ 1.1, vào Cài đặt → Cập nhật. Máy kiểm tra model, chữ ký và SHA-256. Các tệp nxt-tg… dành cho OTA. Không cần chép thủ công. Giữ nguồn trong lúc cập nhật.
+## Bộ cài trên thẻ
+
+| Máy | Tải ZIP | Mặc định khi cài sạch |
+|---|---|---|
+| Smart Pro S · TG5050 | [Tải bản 1280 × 720](https://github.com/SpringThong/NXT-Retro-Launcher/releases/download/v1.3.0/NXT-Retro-Launcher-TG5050-v1.3.0.zip) | Ô vừa, chữ vừa, icon 140%, hiệu ứng 60 fps |
+| Brick Pro · TG4040 | [Tải bản 1024 × 768](https://github.com/SpringThong/NXT-Retro-Launcher/releases/download/v1.3.0/NXT-Retro-Launcher-TG4040-v1.3.0.zip) | Ô lớn, chữ rất lớn, icon 140%, hiệu ứng 60 fps |
+
+1. Tắt máy, sao lưu thẻ stock đang dùng. Chọn đúng một ZIP theo model.
+2. Để giữ cài đặt khi nâng cấp, giữ lại `LauncherStudio-data`. Để cài sạch, chuyển cả `Apps/LauncherStudio` và `LauncherStudio-data` cũ ra PC trước khi giải nén.
+3. Giải nén vào gốc thẻ để có `Apps/LauncherStudio` và `System/starts/92-launcher-studio.sh`. Mở NXT Retro Launcher từ Apps nếu máy đang ưu tiên giao diện gốc.
+4. Muốn về stock, chọn **Về giao diện gốc** hoặc tạo `LAUNCHER-STOCK.txt` ở gốc thẻ khi máy đã tắt.
+
+## Điểm mới
+
+- 24 chủ đề, mỗi chủ đề có hai kiểu Hiện đại và Pocket Arcade. Thêm Liên Minh Huyền Thoại và Marvel, làm mới Pokémon và Cosmic Pop.
+- Studio dùng chung tùy chỉnh giữa 48 giao diện. Khi nâng cấp, NXT lấy thiết lập của giao diện đã lưu gần nhất. Tab Cài đặt luôn hiện.
+- Vào **Studio → Hình nền → Khung hình nền**. Mặc định là **Giữ trọn ảnh**. Nếu thanh tab che nhân vật, chọn **Tránh thanh tab** và bấm Y xem trước. **Phủ kín** có thể cắt mép.
+- HOME bên hông mở bảng theo chủ đề trong NXT. MENU mở tùy chọn của mục đang chọn. Khi về stock, máy dùng bảng TrimUI hoặc RetroHub theo cấu hình hiện có.
+- Cải thiện cách nhận diện hệ máy, ứng dụng và ảnh bìa, cập nhật đồng hồ và pin khi đứng yên, giảm vẽ lại lúc không thao tác.
 
 ## Lưu ý
-- Không kèm ROM game hoặc hệ điều hành. Hai gói đã được kiểm tra bằng mô phỏng. Cách mở Task Manager có thể khác khi cài RetroHub.
-- Smart Pro S có thể bật lại loa tối đa 6/20 nếu ROM lưu âm lượng dương và bật mute. Đặt âm lượng bằng 0 hoặc tạo LauncherStudio-data/keep-mute.txt để giữ tắt tiếng.
-- Hiệu ứng LED động chạy trong NXT. Hướng dẫn chi tiết nằm trong ZIP.
+
+- Hai gói đã qua kiểm tra trên môi trường mô phỏng. Mức 60 fps là thiết lập cho hiệu ứng. Tốc độ thực tế và thời lượng pin tùy máy.
+- Smart Pro S có thể bật lại loa tối đa 6/20 nếu ROM lưu âm lượng dương và đang tắt tiếng. Đặt âm lượng về 0 hoặc tạo `LauncherStudio-data/keep-mute.txt` để giữ im lặng.
+- Không kèm ROM game hay hệ điều hành. Hướng dẫn có trong ZIP. Nguồn tranh được ghi trong `Apps/LauncherStudio/ART-CREDITS.txt`.
+
+[Video giới thiệu bản 1.1](https://github.com/SpringThong/NXT-Retro-Launcher/releases/download/v1.1.0/NXT-Retro-Launcher-1.1.mp4) · [Trang NXT Retro](https://nxt-retro-website.vercel.app/#app/launcher)
 
 Nguyễn Xuân Thông · SpringThong
