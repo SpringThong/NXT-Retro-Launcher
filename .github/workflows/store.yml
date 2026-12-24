@@ -1,0 +1,59 @@
+# Danh mục Chợ của NXT Retro Launcher. Chạy khoảng 30 phút một lần: thấy bản mới của ứng dụng
+# trên GitHub thì kiểm tra gói, ký danh mục mới và thay bốn tệp của mục phát hành "nxt-apps".
+# Launcher trên máy tự đọc danh mục đó, không cần lên phiên bản mới.
+name: Chợ ứng dụng
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [nxt-store]
+  schedule:
+    - cron: '13,43 * * * *'
+permissions: {}
+concurrency:
+  group: nxt-store
+  cancel-in-progress: false
+jobs:
+  catalog:
+    name: Danh mục
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CHANNEL: NXT-Retro-Launcher
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: SpringThong/NXT-Retro-Store
+          ssh-key: ${{ secrets.NXT_STORE_DEPLOY_KEY }}
+          persist-credentials: false
+      - name: Đọc danh mục đang dùng
+        run: python3 -B tools/store_publish.py pull "$CHANNEL" current
+      - name: Tìm bản mới, kiểm tra và ký
+        id: feed
+        env:
+          STORE_KEY: ${{ secrets.NXT_STORE_SIGNING_KEY }}
+        run: |
+          umask 077
+          key=$(mktemp)
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$STORE_KEY" > "$key"
+          unset STORE_KEY
+          code=0
+          python3 -B tools/store_feed.py --current current --out next --key "$key" || code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [[ $code == 0 || $code == 9 ]]
+      - name: Đưa danh mục mới lên
+        run: python3 -B tools/store_publish.py push "$CHANNEL" next
+      - name: Giữ lịch chạy
+        run: |
+          curl -fsS --retry 3 -X PUT -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/store.yml/enable"
+      - name: Báo gói không dùng được
+        if: steps.feed.outputs.code == '9'
+        run: |
+          echo "Có ứng dụng không qua kiểm tra, xem các dòng ::error:: ở bước tìm bản mới. Các ứng dụng khác đã cập nhật."
+          # Lịch tự động chỉ báo lỗi (và gửi thư) một lần mỗi ngày.
+          [[ $GITHUB_EVENT_NAME == schedule && $(date -u +%H) != 01 ]]
