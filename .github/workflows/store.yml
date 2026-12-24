@@ -1,4 +1,4 @@
-# Danh mục Chợ của NXT Retro Launcher. Chạy khoảng 30 phút một lần: thấy bản mới của ứng dụng
+# Danh mục Chợ của NXT Retro Launcher. Lịch 15 phút một lần, GitHub có thể chạy trễ hoặc bỏ lượt: thấy bản mới của ứng dụng
 # trên GitHub thì kiểm tra gói, ký danh mục mới và thay bốn tệp của mục phát hành "nxt-apps".
 # Launcher trên máy tự đọc danh mục đó, không cần lên phiên bản mới.
 name: Chợ ứng dụng
@@ -7,7 +7,7 @@ on:
   repository_dispatch:
     types: [nxt-store]
   schedule:
-    - cron: '13,43 * * * *'
+    - cron: '9,24,39,54 * * * *'
 permissions: {}
 concurrency:
   group: nxt-store
@@ -47,8 +47,12 @@ jobs:
           [[ $code == 0 || $code == 9 ]]
       - name: Đưa danh mục mới lên
         run: python3 -B tools/store_publish.py push "$CHANNEL" next
+      # GitHub tắt lịch của kho 60 ngày không có thay đổi. Chỉ gia hạn hai lần mỗi tháng: gọi sau mỗi
+      # lượt chạy có thể làm lịch bị tính lại từ đầu.
       - name: Giữ lịch chạy
+        if: github.event_name == 'schedule'
         run: |
+          case $(date -u +%d%H) in 0100|1500) ;; *) exit 0 ;; esac
           curl -fsS --retry 3 -X PUT -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/store.yml/enable"
       - name: Báo gói không dùng được
@@ -56,4 +60,4 @@ jobs:
         run: |
           echo "Có ứng dụng không qua kiểm tra, xem các dòng ::error:: ở bước tìm bản mới. Các ứng dụng khác đã cập nhật."
           # Lịch tự động chỉ báo lỗi (và gửi thư) một lần mỗi ngày.
-          [[ $GITHUB_EVENT_NAME == schedule && $(date -u +%H) != 01 ]]
+          [[ $GITHUB_EVENT_NAME == schedule && $(date -u +%H%M) != 01[01]* ]]
